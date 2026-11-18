@@ -61,7 +61,7 @@ ID	LINK	PLES	SKLADBA	🕺Vir četrtek 7.0	🕺JaPa	🕺Vir sreda 8.0
 48	https://youtu.be/kddUHJvJoig?t=119&autoplay=1	🕺Ghost Town	Ghost Town (Sam Outlaw)		1049	21
 49	https://youtu.be/4Uy6mhubXuo?t=77	🕺Black Coffee	Black Coffee (Lacy J. Dalton)		1051	48
 50	https://www.prettybarngood.com/sl/tutorials/16-bars	👢16 Bars	16 Bars (Connor Christian & Southern Gothic)		1052	43
-50	https://youtu.be/ASMP82y6-Nw?t=6	🕺16 Bars	16 Bars (Connor Christian & Southern Gothic)	40	1052	43
+50	https://youtu.be/ASMP82y6-Nw?t=6	🕺16 Bars	16 Bars (Connor Christian & Southern Gothic)		1052	43
 51	https://youtu.be/6OOUy9-VWdQ?t=25	🕺Copperhead	Copperhead Road (Steve Earle)	40	40	55
 52	https://youtu.be/b7g7Ol2cdQw?t=6	🕺3 Flicks	1 2 3 (Ann Tayler)	43	43	60
 52	https://youtu.be/wRHn4wlXUt8?t=270	🕺3 Flicks	1 2 3 (Ann Tayler)	43	43	60
@@ -88,4 +88,6 @@ ID	LINK	PLES	SKLADBA	🕺Vir četrtek 7.0	🕺JaPa	🕺Vir sreda 8.0
 72	https://youtu.be/yEVM_gp_HqQ?t=0&autoplay=1	🕺Chill Factor	Last Night feat. DJ Robbie (Chris Anderson)			59
 73	https://youtu.be/mCwjZL3CIJA?t=169	🕺El Pistolero	DJ Berta(Luca Bertarelli)			62
 74	https://www.prettybarngood.com/sl/tutorials/oregon	👢Oregon	Getaway Truck(Aaron Watson)	50	50	64
+75	https://youtu.be/GhLCtRWN3z8?t=409	👢Qué Pasó	Texas Tornados(Qué Pasó)			66
+76	https://prettybarngood.com/tutorials/endless	👢Less and Less	Josh Grider (Less and Less)	51	51	 
 `;

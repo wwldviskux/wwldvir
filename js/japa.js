@@ -474,8 +474,8 @@ function GrupaSetData(idgrupe) {
   arlinki.length = 0;
 
 // 1. Filtriramo vrstice, kjer [5] ni prazen
-let filtered = APlesi.filter(row => row[4+idgrupe] !== "");
-
+//let filtered = APlesi.filter(row => row[4+idgrupe] !== "");
+let filtered = APlesi.filter(row => Boolean(row[4 + idgrupe]?.trim()));
 // 2. Sortiramo po [5] z vodilnimi ničlami na 10 znakov
 filtered.sort((a,b) => {
     let padA = String(a[4+idgrupe]).padStart(10,'0');
