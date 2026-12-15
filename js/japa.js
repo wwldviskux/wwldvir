@@ -249,6 +249,12 @@ function oznaciPriljubljenega(gumb) {
 
 let prikaziSamoPriljubljene = false;
 
+function odpriVsePlese() {
+  prikaziSamoPriljubljene = false;
+  document.getElementById('isciPles').value = '';
+  nalozi_body('SeznamPlesov');
+}
+
 function preklopiPriljubljene() {
   prikaziSamoPriljubljene = !prikaziSamoPriljubljene;
   document.getElementById('isciPles').value = '';

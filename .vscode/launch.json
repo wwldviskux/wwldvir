@@ -2,7 +2,7 @@
   "version": "0.2.0",
   "configurations": [
     {
-      "type": "pwa-msedge",
+      "type": "msedge",
       "request": "launch",
       "preLaunchTask": "Pripravi plese za Edge",
       "name": "Open HTML in Edge",

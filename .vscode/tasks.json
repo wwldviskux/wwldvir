@@ -28,7 +28,7 @@
         "-NoProfile",
         "-NonInteractive",
         "-Command",
-        "$ErrorActionPreference = 'Stop'; $edge = Join-Path ${env:ProgramFiles(x86)} 'Microsoft\\Edge\\Application\\msedge.exe'; $page = [Uri]::new((Resolve-Path 'index.html').Path); $url = $page.AbsoluteUri + '?PL=byqrxthghi-bncdnvrghi-virs80sldkleo'; Start-Process -FilePath $edge -ArgumentList $url"
+        "$ErrorActionPreference = 'Stop'; $edge = Join-Path ([Environment]::GetEnvironmentVariable('ProgramFiles(x86)')) 'Microsoft\\Edge\\Application\\msedge.exe'; $page = [Uri]::new((Resolve-Path 'index.html').Path); $url = $page.AbsoluteUri + '?PL=byqrxthghi-bncdnvrghi-virs80sldkleo'; Start-Process -FilePath $edge -ArgumentList $url"
       ],
       "options": {
         "cwd": "${workspaceFolder}"
