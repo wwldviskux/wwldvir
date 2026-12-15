@@ -19,6 +19,26 @@
         "reveal": "silent",
         "panel": "dedicated"
       }
+    },
+    {
+      "label": "Odpri stran v Edge brez razhroščevanja",
+      "type": "process",
+      "command": "powershell.exe",
+      "args": [
+        "-NoProfile",
+        "-NonInteractive",
+        "-Command",
+        "$ErrorActionPreference = 'Stop'; $edge = Join-Path ${env:ProgramFiles(x86)} 'Microsoft\\Edge\\Application\\msedge.exe'; $page = [Uri]::new((Resolve-Path 'index.html').Path); $url = $page.AbsoluteUri + '?PL=byqrxthghi-bncdnvrghi-virs80sldkleo'; Start-Process -FilePath $edge -ArgumentList $url"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "dependsOn": "Pripravi plese za Edge",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": []
     }
   ]
 }

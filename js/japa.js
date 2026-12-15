@@ -158,7 +158,7 @@ function razkrijPrah(slika, povrsina = slika.parentElement) {
     slika.animate([
       { opacity: 0 },
       { opacity: 1 }
-    ], { delay: 230, duration: 670, easing: 'ease-out', fill: 'backwards' });
+    ], { delay: 115, duration: 335, easing: 'ease-out', fill: 'backwards' });
     slika.style.opacity = '1';
 
     posujPrah(povrsina);
@@ -187,8 +187,10 @@ function posujPrah(povrsina, celaStran = false) {
       { opacity: 1, transform: 'translateX(0)' },
       { opacity: 1, offset: .24 },
       { opacity: 0, transform: `translate(${premikX}%, ${premikY}%) scale(1.12)` }
-    ], { duration: 620 + Math.random() * 200, easing: 'ease-out', fill: 'forwards' });
-    for (let i = 0; i < (celaStran ? 160 : povrsina.classList.contains('kartica-plesa') ? 72 : 36); i++) {
+    ], { duration: 310 + Math.random() * 100, easing: 'ease-out', fill: 'forwards' });
+    const osnovnoStevilo = celaStran ? 160 : povrsina.classList.contains('kartica-plesa') ? 72 : 36;
+    const steviloDelcev = window.matchMedia('(pointer: coarse)').matches ? osnovnoStevilo / 2 : osnovnoStevilo;
+    for (let i = 0; i < steviloDelcev; i++) {
       const delec = document.createElement('span');
       const x = Math.random() * 100;
       const velikost = 1 + Math.random() * 4;
@@ -205,9 +207,9 @@ function posujPrah(povrsina, celaStran = false) {
         { opacity: 0 },
         { opacity: .8, offset: .18 },
         { opacity: 0, transform: `translate(${xKonec}px, ${yKonec}px) scale(.3)` }
-      ], { delay: Math.random() * 450, duration: 240 + Math.random() * 250, fill: 'backwards' });
+      ], { delay: Math.random() * 225, duration: 120 + Math.random() * 125, fill: 'backwards' });
     }
-    setTimeout(() => prah.remove(), 950);
+    setTimeout(() => prah.remove(), 475);
 }
 
 const kljucPriljubljenih = 'wwldvir_priljubljeni';
@@ -235,6 +237,7 @@ function oznaciPriljubljenega(gumb) {
     if (zvezdica.dataset.ples === id) zvezdica.setAttribute('aria-pressed', String(izbran));
   }
 
+  if (prikaziSamoPriljubljene) prikazi_PListo(0, 'bodydiv');
   const vrednost = encodeURIComponent(JSON.stringify([...priljubljeniPlesi]));
   try {
     if (location.protocol === 'file:') localStorage.setItem(kljucPriljubljenih, vrednost);
@@ -242,6 +245,15 @@ function oznaciPriljubljenega(gumb) {
   } catch {
     // Oznaka ostane v trenutnem prikazu tudi brez lokalne hrambe.
   }
+}
+
+let prikaziSamoPriljubljene = false;
+
+function preklopiPriljubljene() {
+  prikaziSamoPriljubljene = !prikaziSamoPriljubljene;
+  document.getElementById('isciPles').value = '';
+  prikazi_PListo(0, 'bodydiv');
+  window.scrollTo(0, 0);
 }
 
 function pocistiIskanjePlesov() {
@@ -253,7 +265,11 @@ function pocistiIskanjePlesov() {
 
 function prikazi_PListo(tip, divid) {
 const iskanje = document.getElementById('isciPles');
-if (divid === 'bodydiv') iskanje.parentElement.hidden = tip !== 0;
+if (divid === 'bodydiv') {
+  const gumb = document.getElementById('filterPriljubljenih');
+  iskanje.parentElement.hidden = gumb.hidden = tip !== 0;
+  gumb.setAttribute('aria-pressed', String(prikaziSamoPriljubljene));
+}
 
 let strtmp = '';
 let strtmpbot = '';
@@ -275,6 +291,13 @@ if (tip === 2) {
 }
 
 tmparr = (tip == 0) ? RandomarlinkiAll : Randomarlinki;
+if (tip === 0 && prikaziSamoPriljubljene) {
+  tmparr = tmparr.filter(([id]) => priljubljeniPlesi.has(encodeURIComponent(String(id))));
+  if (!tmparr.length) {
+    document.getElementById(divid).innerHTML = '<p role="status">V tej skupini še ni priljubljenih plesov.</p>';
+    return;
+  }
+}
 
 
 /* =========================
@@ -521,6 +544,7 @@ function nalozi_body(par0) {
 
   if (par0 == 'UstvariSeznam') {
 document.getElementById('okvirIskanja').hidden = true;
+document.getElementById('filterPriljubljenih').hidden = true;
 document.getElementById('bodydiv').innerHTML = `
 <div class="container bg-dark-s pt-3 text-light okvir-ustvari-seznam">
 
