@@ -1,0 +1,24 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Pripravi plese za Edge",
+      "type": "process",
+      "command": "powershell.exe",
+      "args": [
+        "-NoProfile",
+        "-NonInteractive",
+        "-Command",
+        "$ErrorActionPreference = 'Stop'; $json = [IO.File]::ReadAllText((Resolve-Path 'js/plesi.json').Path); $null = ConvertFrom-Json -InputObject $json; [IO.File]::WriteAllText((Join-Path $PWD.Path 'js/plesi.local.js'), 'window.lokalniPlesi = ' + $json + ';')"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "silent",
+        "panel": "dedicated"
+      }
+    }
+  ]
+}

@@ -122,7 +122,49 @@ function runPlay(tip, vrsticar, vrstica) {
 }
 
 
+function mozaikKartice(slika) {
+  if (!slika.animate || !window.IntersectionObserver ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    slika.style.visibility = 'visible';
+    return;
+  }
+  const opazovalec = new IntersectionObserver(vnosi => {
+    if (!vnosi.some(v => v.isIntersecting)) return;
+    opazovalec.disconnect();
+    razkrijMozaik(slika, 7, 7);
+    slika.style.visibility = 'visible';
+  });
+  opazovalec.observe(slika);
+}
+
+function razkrijMozaik(slika, stolpci = 14, vrstice = 10) {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !slika.animate) return;
+
+  const mreza = document.createElement('div');
+  mreza.className = 'position-absolute top-0 start-0 w-100 h-100 d-grid';
+  mreza.style.gridTemplate = `repeat(${vrstice}, 1fr) / repeat(${stolpci}, 1fr)`;
+  for (let i = 0; i < stolpci * vrstice; i++) {
+    const kvadrat = document.createElement('span');
+    kvadrat.className = 'bg-dark';
+    mreza.appendChild(kvadrat);
+  }
+  slika.parentElement.appendChild(mreza);
+  for (const kvadrat of mreza.children) {
+    const animacija = kvadrat.animate([{ opacity: 1 }, { opacity: 0 }], {
+      delay: Math.random() * 1200,
+      duration: 250,
+      fill: 'forwards'
+    });
+    animacija.onfinish = () => {
+      kvadrat.remove();
+      if (!mreza.childElementCount) mreza.remove();
+    };
+  }
+}
+
 function prikazi_PListo(tip, divid) {
+const iskanje = document.getElementById('isciPles');
+if (divid === 'bodydiv') iskanje.hidden = tip !== 0;
 
 let strtmp = '';
 let strtmpbot = '';
@@ -141,18 +183,35 @@ tmparr = (tip == 0) ? RandomarlinkiAll : Randomarlinki;
 
 if (tip < 10) {
 
+const normaliziraj = tekst => tekst.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+const besede = tip === 0 ? normaliziraj(iskanje.value).match(/\S+/g) || [] : [];
+const zadetki = new Set();
+if (besede.length) {
+  for (const [id, , ples, skladba] of arlinki) {
+    const opis = normaliziraj(ples.replace(/<[^>]*>|&nbsp;?/g, ' ') + ' ' + skladba);
+    if (besede.every(beseda => opis.includes(beseda))) zadetki.add(id);
+  }
+}
+
 strtmp = `
 <div class="container-fluid text-light">
   <div class="row g-3">
 `;
 
 for (let vrsticar = 0; vrsticar < tmparr.length; vrsticar++) {
+if (besede.length && !zadetki.size) {
+  strtmp += '<p role="status" class="text-center pt-4">Ni zadetkov. Poskusi z manj besedami.</p>';
+  break;
+}
+if (besede.length && !zadetki.has(tmparr[vrsticar][0])) continue;
+const slika = slikePlesov.get(tmparr[vrsticar][0]);
 
 strtmp += `
 <div class="col-12 col-md-6 col-lg-4 ">
-  <div class="card h-100 bg-dark border-secondary shadow-sm">
+  <div class="card h-100 bg-dark border-secondary overflow-hidden kartica-plesa">
+    ${slika ? `<div class="slika-izvajalca"><img class="d-block w-100 h-100" style="object-fit:cover; visibility:hidden" src="${slika}" alt="" loading="lazy" onload="mozaikKartice(this)" onerror="this.parentElement.remove()"></div>` : ""}
     <div class="card-body p-2 text-center">
-      <div class="small fw-bold mb-1 text-start" style="color: #634f4f;">
+      <div class="small fw-bold mb-1 text-start" style="color: #ded6cd;">
       ${vrsticar + 1}
       </div>
       <div class="text-muted">
@@ -238,6 +297,10 @@ if (stzapred == 2) {
 }
 
 if (stzapred == 1) {
+  const slika = slikePlesov.get(tmparr[vrsticar][0]);
+  if (slika) {
+    strtmp += `<div class="position-relative overflow-hidden mx-auto mb-3 rounded" style="width:min(172px, 60vw); aspect-ratio:7/5"><img class="d-block w-100 h-100" src="${slika}" alt="" style="object-fit:cover" onload="razkrijMozaik(this)" onerror="this.parentElement.remove()"></div>`;
+  }
 
 strtmp += `
 <div class="small fw-bold mb-2">
@@ -341,6 +404,7 @@ function nalozi_body(par0) {
 
 
   if (par0 == 'UstvariSeznam') {
+document.getElementById('isciPles').hidden = true;
 document.getElementById('bodydiv').innerHTML = `
 <div class="container bg-dark-s pt-3 text-light">
 

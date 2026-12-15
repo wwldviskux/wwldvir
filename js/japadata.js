@@ -1,6 +1,7 @@
 
 //APlesi = [];
 
+/* Prejšnje nalaganje iz CSV
 var APgrupe = [
   ['🕺Vir četrtek 7.0', 'bncdnvrghi']
   , ['🕺JaPa', 'byqrxthghi']
@@ -31,6 +32,50 @@ for (let i = 0; i < APlesi.length; i++) {
 }
 
 i = 1
+*/
+
+var APgrupe = [];
+var APlesi = [];
+const slikePlesov = new Map();
+
+async function preberiPlese() {
+  if (location.protocol === 'file:') {
+    // Opravilo VS Code pred zagonom pripravi kopijo iz plesi.json.
+    await new Promise((resolve, reject) => {
+      const script = document.createElement('script');
+      script.src = 'js/plesi.local.js';
+      script.onload = resolve;
+      script.onerror = () => reject(new Error('Manjka js/plesi.local.js'));
+      document.head.appendChild(script);
+    });
+    return window.lokalniPlesi;
+  }
+
+  const odgovor = await fetch('js/plesi.json', { cache: 'no-cache' });
+  if (!odgovor.ok) throw new Error('plesi.json HTTP ' + odgovor.status);
+  return odgovor.json();
+}
+
+async function naloziPlese() {
+  const podatki = await preberiPlese();
+  const skupine = podatki.skupine.filter(s => !s.deleted);
+  APgrupe = skupine.map(s => [s.naziv, s.koda ?? '']);
+
+  // Na kartici je slika prve skladbe posameznega plesa.
+  slikePlesov.clear();
+  for (const p of podatki.plesi) {
+    const id = String(p.id);
+    if (!p.deleted && !slikePlesov.has(id) && /^\/?img\/[\w.-]+$/i.test(p.slika)) {
+      slikePlesov.set(id, p.slika.replace(/^\//, ''));
+    }
+  }
+
+  // Obstoječi filter pričakuje besedilo in prazen niz za ples brez skupine.
+  APlesi = podatki.plesi.filter(p => !p.deleted).map(p => [
+    String(p.id), p.link ?? '', p.ples ?? '', p.skladba ?? '',
+    ...skupine.map(s => String(p['sk' + s.id] ?? ''))
+  ]);
+}
 
 
 

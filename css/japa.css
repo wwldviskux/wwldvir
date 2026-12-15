@@ -133,6 +133,115 @@ body {
     /* bela obroba */
 }
 
+.slika-izvajalca {
+    position: absolute;
+    inset: 0 auto auto 0;
+    height: 100%;
+    width: auto;
+    aspect-ratio: 1;
+    max-width: 35%;
+    object-fit: cover;
+    pointer-events: none;
+    mask-image:
+        linear-gradient(rgba(0, 0, 0, .9), rgba(0, 0, 0, .9)),
+        linear-gradient(to right, transparent, black 32%, black 68%, transparent),
+        linear-gradient(to bottom, transparent, black 32%, black 68%, transparent);
+    mask-composite: add, intersect, add;
+    /* Ožgan rob z nepravilnimi zarezami. */
+    --rob: polygon(
+        0% 6%, 3% 4%, 4% 1%, 13% 2%, 17% 0%, 20% 1%, 23% 0%, 26% 3%,
+        30% 4%, 32% 2%, 41% 1%, 44% 2%, 55% 0%, 62% 1%, 65% 3%, 68% 2%,
+        69% 0%, 80% 1%, 84% 0%, 87% 2%, 94% 1%, 96% 4%, 100% 6%,
+        99% 14%, 96% 17%, 96% 20%, 99% 22%, 100% 32%, 98% 37%, 99% 48%,
+        97% 51%, 100% 56%, 99% 62%, 100% 72%, 97% 75%, 95% 80%, 98% 83%,
+        98% 89%, 100% 92%, 98% 97%, 91% 98%, 88% 100%, 77% 99%, 73% 97%,
+        68% 99%, 59% 100%, 54% 98%, 51% 99%, 48% 96%, 44% 95%, 40% 99%,
+        35% 98%, 27% 100%, 21% 98%, 15% 99%, 13% 97%, 6% 98%, 3% 94%,
+        0% 93%, 2% 86%, 1% 77%, 4% 74%, 3% 70%, 0% 68%, 1% 57%, 0% 49%,
+        2% 44%, 1% 40%, 4% 38%, 5% 34%, 1% 30%, 0% 22%, 2% 15%
+    );
+    clip-path: var(--rob);
+    background: #26160e;
+}
+
+.slika-izvajalca > img {
+    clip-path: var(--rob);
+    transform: scale(.96);
+}
+
+.slika-izvajalca::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    box-shadow: inset 0 0 4px 2px #190e08, inset 0 0 9px 3px #a65520b3;
+}
+
+/* Plitve zareze ohranijo prostor za napis tudi na ozkih karticah. */
+.kartica-plesa {
+    --rob-kartice: polygon(
+        0 6px, 5px 4px, 8px 0, 9% 1px, 13% 0, 14% 3px, 16% 2px,
+        22% 0, 34% 1px, 37% 3px, 39% 1px, 52% 0, 61% 2px, 65% 0,
+        76% 1px, 78% 3px, 79% 1px, 91% 0, calc(100% - 6px) 2px,
+        100% 7px, calc(100% - 2px) 24%, 100% 34%, calc(100% - 3px) 40%,
+        100% 46%, calc(100% - 1px) 68%, 100% 85%, calc(100% - 3px) 96%,
+        calc(100% - 9px) 100%, 89% calc(100% - 2px), 84% 100%,
+        73% calc(100% - 1px), 68% 100%, 66% calc(100% - 3px), 63% 100%,
+        51% calc(100% - 1px), 47% 100%, 36% calc(100% - 2px), 32% 100%,
+        20% calc(100% - 1px), 18% calc(100% - 3px), 15% 100%,
+        6px calc(100% - 1px), 0 calc(100% - 7px), 2px 75%, 0 69%,
+        1px 52%, 3px 48%, 0 42%, 1px 30%, 0 18%
+    );
+    clip-path: var(--rob-kartice);
+    border: 0;
+    border-radius: 0;
+    background: linear-gradient(120deg, #a46637, #55321e 32%, #986039 70%, #492819) !important;
+}
+
+.kartica-plesa::before {
+    content: "";
+    position: absolute;
+    inset: 2px;
+    clip-path: var(--rob-kartice);
+    background: #212529;
+    box-shadow: inset 0 0 5px 2px #190e08, inset 0 0 12px 3px #a6552070;
+    pointer-events: none;
+}
+
+.kartica-plesa .card-body {
+    position: relative;
+}
+
+#isciPles {
+    flex: 1 1 0;
+    min-width: 0;
+    margin: 0 clamp(6px, 1.5vw, 24px);
+    height: 40px;
+    padding: 4px 12px;
+    font: 1rem "CowboyOutlawTextured", serif;
+    color: rgba(255, 255, 255, 0.75);
+    background: #3b2f2f;
+    border: 1px solid #634f4f;
+    border-radius: 6px;
+    color-scheme: dark;
+}
+
+/* Križec ohrani vgrajeno brisanje in fokus iskalnika. */
+#isciPles::-webkit-search-cancel-button {
+    -webkit-appearance: none;
+    width: 24px;
+    height: 24px;
+    margin: 0;
+    cursor: pointer;
+    background: center / 24px 24px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 4L20 20M20 4L4 20' stroke='white' stroke-opacity='.6' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+#isciPles::placeholder { color: rgba(255, 255, 255, 0.6); }
+#isciPles:focus { color: white; outline: 1px solid #adabaa; }
+
+@media (min-width: 992px) {
+    #navbarNav { flex: 0 0 auto; }
+}
+
 .navbar-toggler {
     box-shadow: none !important;
     /* bela obroba */

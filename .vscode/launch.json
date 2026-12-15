@@ -4,6 +4,7 @@
     {
       "type": "pwa-msedge",
       "request": "launch",
+      "preLaunchTask": "Pripravi plese za Edge",
       "name": "Open HTML in Edge",
       "file": "${workspaceFolder}/index.html?PL=byqrxthghi-bncdnvrghi-virs80sldkleo",
       "webRoot": "${workspaceFolder}"

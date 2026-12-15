@@ -18,7 +18,7 @@
 
 <body class="bg-dark text-light">
 
-    <script src="js/japadatacsv.js"></script>
+    <!-- <script src="js/japadatacsv.js"></script> -->
     <script src="js/japadata.js"></script>
     <script src="js/japadk.js"></script>
     <script src="js/japa.js"></script>
@@ -37,6 +37,10 @@
 
         <span id="PlayTime" style="margin-left:10px; font-weight:normal;"></span>
     </div>
+
+    <input id="isciPles" type="search" hidden
+        placeholder="Išči ples, skladbo ali izvajalca" aria-label="Išči ples, skladbo ali izvajalca"
+        oninput="prikazi_PListo(0, 'bodydiv'); window.scrollTo(0, 0)">
 
     <button class="navbar-toggler btn-dark-s" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
         aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
@@ -100,7 +104,19 @@
             }
         });
 
-        initIzbIzPar(0);
+        // initIzbIzPar(0);
+        const meni = document.querySelector('nav');
+        meni.inert = true;
+        naloziPlese().then(() => {
+            initIzbIzPar(0);
+            meni.inert = false;
+        }).catch(napaka => {
+            console.error(napaka);
+            document.getElementById('bodydiv').textContent =
+                location.protocol === 'file:'
+                    ? 'Za osvežitev plesov zaženite stran s tipko F5 v VS Code.'
+                    : 'Nalaganje plesov ni uspelo. Preverite dostop do js/plesi.json in osvežite stran.';
+        });
 
 /*
         document.getElementById('bodydiv').innerHTML =`
