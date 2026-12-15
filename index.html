@@ -38,9 +38,13 @@
         <span id="PlayTime" style="margin-left:10px; font-weight:normal;"></span>
     </div>
 
-    <input id="isciPles" type="search" hidden
+    <div id="okvirIskanja" hidden>
+        <input id="isciPles" type="search"
         placeholder="Išči ples, skladbo ali izvajalca" aria-label="Išči ples, skladbo ali izvajalca"
         oninput="prikazi_PListo(0, 'bodydiv'); window.scrollTo(0, 0)">
+        <button id="pocistiIskanje" type="button" aria-label="Počisti iskanje"
+            onclick="pocistiIskanjePlesov()">×</button>
+    </div>
 
     <button class="navbar-toggler btn-dark-s" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
         aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">

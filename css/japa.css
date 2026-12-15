@@ -211,12 +211,18 @@ body {
     position: relative;
 }
 
-#isciPles {
+#okvirIskanja {
+    position: relative;
     flex: 1 1 0;
     min-width: 0;
     margin: 0 clamp(6px, 1.5vw, 24px);
+}
+
+#isciPles {
+    width: 100%;
+    box-sizing: border-box;
     height: 40px;
-    padding: 4px 12px;
+    padding: 4px 42px 4px 12px;
     font: 1rem "CowboyOutlawTextured", serif;
     color: rgba(255, 255, 255, 0.75);
     background: #3b2f2f;
@@ -225,16 +231,20 @@ body {
     color-scheme: dark;
 }
 
-/* Križec ohrani vgrajeno brisanje in fokus iskalnika. */
-#isciPles::-webkit-search-cancel-button {
-    -webkit-appearance: none;
-    width: 24px;
-    height: 24px;
-    margin: 0;
+#isciPles::-webkit-search-cancel-button { display: none; }
+
+#pocistiIskanje {
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: 42px;
+    border: 0;
+    background: transparent;
+    color: #d3c3bd;
+    font: 28px/1 system-ui, sans-serif;
     cursor: pointer;
-    background: center / 24px 24px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 4L20 20M20 4L4 20' stroke='white' stroke-opacity='.6' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
 }
 
+#isciPles:placeholder-shown + #pocistiIskanje { visibility: hidden; }
 #isciPles::placeholder { color: rgba(255, 255, 255, 0.6); }
 #isciPles:focus { color: white; outline: 1px solid #adabaa; }
 
@@ -245,4 +255,154 @@ body {
 .navbar-toggler {
     box-shadow: none !important;
     /* bela obroba */
+}
+@media (prefers-reduced-motion: no-preference) {
+    .prah-zacetek::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 5;
+        pointer-events: none;
+        background: radial-gradient(ellipse at 30% 42%, #c6a579, transparent 70%),
+                    radial-gradient(ellipse at 77% 55%, #ae8960, transparent 75%), #9d7a55;
+    }
+}
+
+/* Blažji ožgani robovi na kontrolnikih. */
+:root {
+    --blagi-ozgani-rob: polygon(
+        0 3px, 4px 1px, 12% 0, 27% 2px, 43% 0, 61% 2px, 81% 0,
+        calc(100% - 4px) 1px, 100% 4px, calc(100% - 2px) 38%,
+        100% 72%, calc(100% - 2px) calc(100% - 3px),
+        calc(100% - 5px) 100%, 76% calc(100% - 2px), 56% 100%,
+        35% calc(100% - 1px), 18% 100%, 4px calc(100% - 1px),
+        0 calc(100% - 4px), 2px 57%, 0 28%
+    );
+}
+
+.navbar :is(.btn-dark-s, #isciPles, .dropdown-menu),
+#bodydiv :is(.btn-outline-light, .form-control, .ozgan-okvir) {
+    clip-path: var(--blagi-ozgani-rob);
+    border-color: #8a5838 !important;
+    box-shadow: inset 0 0 7px 1px #a5643c80;
+}
+
+.navbar :is(.btn-dark-s, #isciPles):focus-visible,
+#bodydiv :is(.btn-outline-light, .form-control):focus-visible {
+    box-shadow: inset 0 0 0 2px #dbb388;
+}
+
+.navbar::after,
+.spodnji-rob-predvajalnika::before {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 4px;
+    background: linear-gradient(90deg, #6a4028, #a8704799, #71472e);
+    clip-path: polygon(0 40%, 9% 12%, 23% 45%, 37% 0, 53% 35%, 67% 12%, 88% 40%, 100% 20%, 100% 100%, 0 100%);
+    pointer-events: none;
+}
+
+.spodnji-rob-predvajalnika::before {
+    inset: 0 0 auto;
+}
+
+.priljubljen-ples {
+    position: absolute;
+    top: 4px;
+    right: 7px;
+    z-index: 1;
+    width: 30px;
+    height: 28px;
+    padding: 0;
+    border: 0;
+    border-radius: 4px;
+    background: transparent;
+    color: #b3874f;
+    font: 20px/1 system-ui, sans-serif;
+}
+
+.priljubljen-ples[aria-pressed="true"] {
+    color: #f3d9a1;
+}
+
+.priljubljen-ples:focus-visible {
+    outline: 1px solid #e8d6ad;
+}
+
+.okvir-ustvari-seznam {
+    clip-path: var(--blagi-ozgani-rob);
+    box-shadow: inset 0 0 0 2px #895a3d, inset 0 0 9px 3px #a5643c80;
+}
+
+.okvir-ustvari-seznam .form-range {
+    --zlati-rocaj: polygon(50% 0, 64% 33%, 100% 38%, 74% 63%, 80% 100%, 50% 81%, 20% 100%, 26% 63%, 0 38%, 36% 33%);
+}
+
+.okvir-ustvari-seznam .form-range::-webkit-slider-thumb {
+    width: 20px;
+    height: 20px;
+    margin-top: -6px;
+    border-radius: 0;
+    background: linear-gradient(135deg, #ffe9b5, #cf973c);
+    clip-path: var(--zlati-rocaj);
+}
+
+.okvir-ustvari-seznam .form-range::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
+    border-radius: 0;
+    background: linear-gradient(135deg, #ffe9b5, #cf973c);
+    clip-path: var(--zlati-rocaj);
+}
+
+.okvir-ustvari-seznam .form-range:focus-visible {
+    outline: 1px solid #e8c67f;
+    outline-offset: 3px;
+}
+
+#bodydiv .btn-icon[src="img/favicon.png"] {
+    filter: grayscale(1) invert(1) contrast(1.35);
+    mix-blend-mode: screen;
+}
+
+.okvir-ustvari-seznam .form-range::-webkit-slider-runnable-track {
+    background: #664333;
+}
+
+.okvir-ustvari-seznam .form-range::-moz-range-track {
+    background: #664333;
+}
+
+.navbar :is(.btn, .navbar-toggler),
+#bodydiv .btn {
+    --bs-btn-bg: #3b2f2f;
+    --bs-btn-hover-bg: #54392e;
+    --bs-btn-active-bg: #624333;
+    --bs-btn-color: #fff;
+    --bs-btn-hover-color: #fff;
+    --bs-btn-active-color: #fff;
+}
+
+.navbar :is(.btn, .navbar-toggler):is(:hover, :focus-visible),
+#bodydiv .btn:is(:hover, :focus-visible) {
+    background-color: #54392e;
+}
+
+.navbar :is(.btn, .navbar-toggler):is(:active, .show),
+#bodydiv .btn:is(:active, .active) {
+    background-color: #624333;
+}
+
+.zdruzi-zlata {
+    color: #f3d9a1;
+}
+
+.navbar .bi-star-fill,
+.okvir-ustvari-seznam #zdruziIcon {
+    color: #f3d9a1 !important;
+}
+
+.okvir-ustvari-seznam #zdruziIcon.bi-star {
+    opacity: .6;
 }
