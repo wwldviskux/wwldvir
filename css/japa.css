@@ -135,8 +135,9 @@ body {
 
 .slika-izvajalca {
     position: absolute;
-    inset: 0 auto auto 0;
-    height: 100%;
+    inset: 50% auto auto 0;
+    height: min(100%, 92px);
+    transform: translateY(-50%);
     width: auto;
     aspect-ratio: 1;
     max-width: 35%;
@@ -147,6 +148,10 @@ body {
         linear-gradient(to right, transparent, black 32%, black 68%, transparent),
         linear-gradient(to bottom, transparent, black 32%, black 68%, transparent);
     mask-composite: add, intersect, add;
+}
+
+.slika-izvajalca,
+.slika-v-predvajalniku {
     /* Ožgan rob z nepravilnimi zarezami. */
     --rob: polygon(
         0% 6%, 3% 4%, 4% 1%, 13% 2%, 17% 0%, 20% 1%, 23% 0%, 26% 3%,
@@ -164,12 +169,14 @@ body {
     background: #26160e;
 }
 
-.slika-izvajalca > img {
+.slika-izvajalca > img,
+.slika-v-predvajalniku > img {
     clip-path: var(--rob);
     transform: scale(.96);
 }
 
-.slika-izvajalca::after {
+.slika-izvajalca::after,
+.slika-v-predvajalniku::after {
     content: "";
     position: absolute;
     inset: 0;
@@ -256,17 +263,7 @@ body {
     box-shadow: none !important;
     /* bela obroba */
 }
-@media (prefers-reduced-motion: no-preference) {
-    .prah-zacetek::after {
-        content: "";
-        position: absolute;
-        inset: 0;
-        z-index: 5;
-        pointer-events: none;
-        background: radial-gradient(ellipse at 30% 42%, #c6a579, transparent 70%),
-                    radial-gradient(ellipse at 77% 55%, #ae8960, transparent 75%), #9d7a55;
-    }
-}
+
 
 /* Blažji ožgani robovi na kontrolnikih. */
 :root {
@@ -318,7 +315,7 @@ body {
     border: 0;
     border-radius: 4px;
     background: transparent;
-    color: #b3874f;
+    color: #765635;
     font: 20px/1 system-ui, sans-serif;
 }
 
@@ -410,4 +407,40 @@ body {
 #filterPriljubljenih[aria-pressed="true"] {
     background-color: #624333;
     box-shadow: inset 0 0 0 1px #e8c67f;
+}
+
+@media (max-width: 991.98px) {
+    .navbar {
+        display: grid;
+        grid-template-columns: auto auto minmax(0, 1fr) auto;
+    }
+    .navbar > #PlayTime { grid-area: 1 / 1; }
+    .navbar > #PlayTime:empty { display: none; }
+    #filterPriljubljenih { grid-area: 1 / 2; }
+    #okvirIskanja { grid-area: 1 / 3; }
+    .navbar > .navbar-toggler { grid-area: 1 / 4; }
+    #navbarNav { grid-column: 1 / -1; }
+    #mobilnaSkupina { display: flex; }
+    #mobilnaSkupina > .nav-link { flex: 0 0 auto; }
+}
+
+.zlata-blescica {
+    clip-path: polygon(50% 0, 62% 35%, 100% 38%, 72% 61%, 81% 100%, 50% 77%, 19% 100%, 28% 61%, 0 38%, 38% 35%);
+    background: #ffe2a1 !important;
+}
+
+#bodydiv .btn-icon[src="img/kocka-brez-obrobe.png"] {
+    --obrez-kocke: polygon(3% 12%, 12% 4%, 31% 2%, 53% 3%, 74% 2%, 90% 6%, 97% 17%, 98% 43%, 96% 67%, 97% 85%, 87% 95%, 66% 98%, 43% 96%, 21% 98%, 7% 90%, 2% 73%, 4% 48%);
+    clip-path: var(--obrez-kocke);
+    filter: grayscale(1) sepia(1) saturate(1.7) brightness(1.2) drop-shadow(0 1px 2px #24140d);
+}
+
+.okvir-ustvari-seznam .stevilo-plesov {
+    width: max(12.5%, 4.5rem);
+}
+
+.slika-v-predvajalniku {
+    position: relative;
+    display: inline-grid;
+    flex: none;
 }

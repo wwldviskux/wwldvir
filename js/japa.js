@@ -154,62 +154,36 @@ function razkrijPrah(slika, povrsina = slika.parentElement) {
     slika.style.opacity = '1';
     return;
   }
-  obPrikazu(slika, () => {
-    slika.animate([
-      { opacity: 0 },
-      { opacity: 1 }
-    ], { delay: 115, duration: 335, easing: 'ease-out', fill: 'backwards' });
-    slika.style.opacity = '1';
-
-    posujPrah(povrsina);
-  });
+  slika.style.opacity = '1';
+  obPrikazu(slika, () => posujPrah(povrsina));
 }
 
 function posujPrah(povrsina, celaStran = false) {
-    const prah = document.createElement('span');
-    prah.style.cssText = 'position:absolute;inset:0;pointer-events:none;z-index:5;overflow:hidden';
-    prah.setAttribute('aria-hidden', 'true');
-    const oblak = document.createElement('span');
-    oblak.style.cssText = 'position:absolute;inset:-12%;background:radial-gradient(ellipse at 30% 42%, #c6a579, transparent 70%), radial-gradient(ellipse at 77% 55%, #ae8960, transparent 75%), #9d7a55';
-    prah.appendChild(oblak);
-    if (celaStran) {
-      povrsina.querySelector('.prah-predvajalnika')?.remove();
-      prah.className = 'prah-predvajalnika';
-      prah.style.position = 'fixed';
-      prah.style.zIndex = '1100';
-    }
-    povrsina.appendChild(prah);
-    povrsina.classList.remove('prah-zacetek');
-    const kot = Math.random() * Math.PI * 2;
-    const premikX = Math.cos(kot) * 28;
-    const premikY = Math.sin(kot) * 28;
-    oblak.animate([
-      { opacity: 1, transform: 'translateX(0)' },
-      { opacity: 1, offset: .24 },
-      { opacity: 0, transform: `translate(${premikX}%, ${premikY}%) scale(1.12)` }
-    ], { duration: 310 + Math.random() * 100, easing: 'ease-out', fill: 'forwards' });
-    const osnovnoStevilo = celaStran ? 160 : povrsina.classList.contains('kartica-plesa') ? 72 : 36;
-    const steviloDelcev = window.matchMedia('(pointer: coarse)').matches ? osnovnoStevilo / 2 : osnovnoStevilo;
-    for (let i = 0; i < steviloDelcev; i++) {
-      const delec = document.createElement('span');
-      const x = Math.random() * 100;
-      const velikost = 1 + Math.random() * 4;
-      delec.style.cssText = 'position:absolute;border-radius:50%;background:#dfbf91';
-      delec.style.left = x + '%';
-      delec.style.top = Math.random() * 100 + '%';
-      delec.style.width = delec.style.height = velikost + 'px';
-      prah.appendChild(delec);
-      const smer = kot + (Math.random() - .5) * 2;
-      const razdalja = 12 + Math.random() * 55;
-      const xKonec = Math.cos(smer) * razdalja;
-      const yKonec = Math.sin(smer) * razdalja;
-      delec.animate([
-        { opacity: 0 },
-        { opacity: .8, offset: .18 },
-        { opacity: 0, transform: `translate(${xKonec}px, ${yKonec}px) scale(.3)` }
-      ], { delay: Math.random() * 225, duration: 120 + Math.random() * 125, fill: 'backwards' });
-    }
-    setTimeout(() => prah.remove(), 475);
+  const blescice = document.createElement('span');
+  blescice.style.cssText = 'position:absolute;inset:0;pointer-events:none;z-index:5;overflow:hidden';
+  blescice.setAttribute('aria-hidden', 'true');
+  if (celaStran) {
+    povrsina.querySelector('.prah-predvajalnika')?.remove();
+    blescice.className = 'prah-predvajalnika';
+    blescice.style.position = 'fixed';
+    blescice.style.zIndex = '1100';
+  }
+  povrsina.appendChild(blescice);
+
+  const stevilo = celaStran ? 40 : 12;
+  for (let i = 0; i < stevilo; i++) {
+    const zvezda = document.createElement('span');
+    const velikost = 8 + Math.random() * 7;
+    zvezda.className = 'zlata-blescica';
+    zvezda.style.cssText = 'position:absolute;left:' + Math.random() * 94 + '%;top:' + Math.random() * 88 + '%;width:' + velikost + 'px;height:' + velikost + 'px';
+    blescice.appendChild(zvezda);
+    zvezda.animate([
+      { opacity: 0, transform: 'scale(.3)' },
+      { opacity: 1, transform: 'scale(1)', offset: .35 },
+      { opacity: 0, transform: 'scale(.4)' }
+    ], { delay: Math.random() * 120, duration: 1250, fill: 'both' });
+  }
+  setTimeout(() => blescice.remove(), 1390);
 }
 
 const kljucPriljubljenih = 'wwldvir_priljubljeni';
@@ -432,7 +406,7 @@ if (stzapred == 2) {
 if (stzapred == 1) {
   const slika = slikePlesov.get(tmparr[vrsticar][0]);
   if (slika) {
-    strtmp += `<div class="position-relative overflow-hidden mx-auto mb-3 rounded ozgan-okvir" style="width:min(172px, 60vw); aspect-ratio:7/5"><img class="d-block w-100 h-100" src="${slika}" alt="" style="object-fit:cover" onerror="this.parentElement.remove()"></div>`;
+    strtmp += `<div class="d-grid overflow-hidden mx-auto mb-3 slika-v-predvajalniku" style="width:min(172px, 60vw)"><img class="d-block w-100" src="${slika}" alt="" style="height:auto" onerror="this.parentElement.remove()"></div>`;
   }
 
 strtmp += `
@@ -481,7 +455,7 @@ Predvajaj
 strtmp += `>
 
 ${stzapred === 2 && slikePlesov.has(arlinki[vrstica][0])
-    ? `<img src="${slikePlesov.get(arlinki[vrstica][0])}" alt="" style="width:auto;height:auto;max-width:min(64px, 18vw);max-height:64px" onerror="this.remove()">`
+    ? `<span class="slika-v-predvajalniku"><img src="${slikePlesov.get(arlinki[vrstica][0])}" alt="" style="width:auto;height:auto;max-width:min(64px, 18vw);max-height:64px" onerror="this.parentElement.remove()"></span>`
     : ''}
 <span class="d-flex flex-column align-items-center">
 <span class="${vfs3} CowBFont">${arlinki[vrstica][2]}</span>
@@ -559,7 +533,7 @@ document.getElementById('bodydiv').innerHTML = `
     <label class="form-label mb-2">Starejši plesi</label>
 
     <div class="row align-items-center g-2">
-      <div class="col-9">
+      <div class="col">
         <input type="range"
                class="form-range"
                id="stariRange"
@@ -569,7 +543,7 @@ document.getElementById('bodydiv').innerHTML = `
                onchange="KreSezOsv('stariRange')">
       </div>
 
-      <div class="col-3">
+      <div class="col-auto stevilo-plesov">
         <input type="number"
                class="form-control bg-dark-s text-light border-light"
                id="stariNumber"
@@ -598,7 +572,7 @@ document.getElementById('bodydiv').innerHTML = `
     <label class="form-label mb-2">Novejši plesi</label>
 
     <div class="row align-items-center g-2">
-      <div class="col-9">
+      <div class="col">
         <input type="range"
                class="form-range"
                id="novoRange"
@@ -608,7 +582,7 @@ document.getElementById('bodydiv').innerHTML = `
                onchange="KreSezOsv('novoRange')">
       </div>
 
-      <div class="col-3">
+      <div class="col-auto stevilo-plesov">
         <input type="number"
                class="form-control bg-dark-s text-light border-light"
                id="novoNumber"
@@ -626,7 +600,7 @@ document.getElementById('bodydiv').innerHTML = `
     <button class="btn btn-outline-light"
             onclick="prikazi_PListo(1,'playdiv')">
 
-      <img src="img/kocka.gif"
+      <img src="img/kocka-brez-obrobe.png"
            alt="Start"
            class="btn-img-inner black-style btn-icon">
       Kreiraj
